@@ -1,0 +1,5 @@
+name: autonomous_work_checkpoints
+title: Check stalled autonomous work
+description: Detect stalled background work and missing promised records at periodic checkpoints, and resume safely or report the block, when running an autonomous program for the user.
+category: Work and knowledge
+include_in_prompt: false
