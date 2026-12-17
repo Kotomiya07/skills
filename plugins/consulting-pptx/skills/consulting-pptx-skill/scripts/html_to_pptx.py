@@ -34,7 +34,7 @@ from pptx.oxml.ns import qn
 from pptx.util import Emu, Pt
 
 EMU_PER_PX = 9525  # 914400 EMU/in ÷ 96 px/in
-SANS, SERIF = "Yu Gothic", "Yu Mincho"  # Windows / Mac の PowerPoint にある和文書体
+SANS, SERIF = "Yu Gothic", "Yu Gothic"  # Windows / Mac の PowerPoint にある游ゴシック体
 NO_STYLE_TABLE = "{2D5ABB26-0587-4C30-8999-92F81FD0307C}"  # 表スタイル「スタイルなし、表のグリッドなし」
 ALIGN = {"left": PP_ALIGN.LEFT, "start": PP_ALIGN.LEFT, "center": PP_ALIGN.CENTER,
          "right": PP_ALIGN.RIGHT, "end": PP_ALIGN.RIGHT, "justify": PP_ALIGN.JUSTIFY}

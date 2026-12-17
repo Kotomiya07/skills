@@ -9,28 +9,28 @@
   ここから該当 section をコピーして使う。使用頻度は基本パーツ集より低い。
   規約の正典: references/slide-rules.md（作成前に必読）／型の一覧: python3 scripts/new_deck.py --list --all
   ★ 各スライドの h1 は「そのパーツが何の型か」を表示しているだけ。実デッキでは主張文に差し替える（slide-rules §2.8）。
-  配色・書体は <style> 冒頭の :root トークン（基本パーツ集と同じ warm 既定）。ネイビー系は .deck に skin-cool を付ける。
+  配色・書体は <style> 冒頭の :root トークン（基本パーツ集と同じ purple 既定）。ネイビー系は .deck に skin-cool を付ける。
   納品前: check_deck.py で FAIL 0 → PDF化して全ページ目視。
   ============================================================
 -->
 <style>
 :root {
-  --page-bg: #f2efe9;
+  --page-bg: #f4f0f5;
   --slide-bg: #ffffff;
-  --ink: #322014;
-  --navy: #322014;
-  --muted: #8a7b6b;
-  --rule: #c5a681;
-  --hairline: #e2dcd2;
-  --blue: #5a3921;
-  --cyan: #c5a681;
+  --ink: #111111;
+  --navy: #111111;
+  --muted: #7d6b80;
+  --rule: #c99ad1;
+  --hairline: #e9dded;
+  --blue: #812990;
+  --cyan: #d8b7de;
   --rose: #a22727;
-  --green: #5a3921;
-  --warning: #c5a681;
-  --soft-blue: #efeee8;
-  --soft-yellow: #f6f2ea;
-  --font-sans: "Helvetica Neue", Arial, Helvetica, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
-  --font-serif: "Hiragino Mincho ProN", "Yu Mincho", "Songti SC", Georgia, "Times New Roman", serif;
+  --green: #812990;
+  --warning: #c99ad1;
+  --soft-blue: #f6eff7;
+  --soft-yellow: #faf5fb;
+  --font-sans: "Yu Gothic", "YuGothic", "游ゴシック体", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  --font-serif: "Yu Gothic", "YuGothic", "游ゴシック体", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; /* 互換名。見出しも游ゴシック */
   --slide-w: 1600px;
   --slide-h: 900px;
   --margin-x: 72px;
@@ -2828,7 +2828,7 @@ body {
 /* =====================================================================
    Skin: cool — white ground / near-black ink / navy+cyan accent.
    Activated by {"skin": "cool"} at the SlideSpec root (class .skin-cool).
-   Default (no skin) is warm: cream / espresso / brown / serif titles — the same tokens as templates/freeform_parts_16x9.html.
+   Default (no skin) is white / near-black ink #111111 / purple #812990 accents / Yu Gothic titles.
    ===================================================================== */
 .skin-cool {
   --page-bg: #f2f2f0;
@@ -2847,7 +2847,7 @@ body {
   --soft-yellow: #fff3bd;
 }
 
-/* 見出しは cool/warm とも明朝（PPTX エクスポーターの Yu Mincho と一致。A レーンの自由記述テンプレとも同じ） */
+/* 見出しは cool/purple とも游ゴシック（PPTX エクスポーターの Yu Gothic と一致） */
 .title,
 .cover-title,
 .skin-cool .title,
@@ -2874,7 +2874,7 @@ body {
   min-height: 0;
 }
 .parts {
-  --pserif: var(--font-serif, "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", Georgia, "Times New Roman", serif);
+  --pserif: var(--font-serif, "Yu Gothic", "YuGothic", "游ゴシック体", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif);
   --pgrey: var(--rule);
   flex: 1;
   min-height: 0;
@@ -2950,7 +2950,7 @@ body {
 
 /* cover / 章扉 / 裏表紙（パーツ01・04・10。タイトル欄なし） */
 .slide--parts-cover .sinner { grid-template-rows: auto 1fr auto; }
-.parts-cover { --pserif: var(--font-serif, "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", Georgia, "Times New Roman", serif); padding-top: 180px; color: var(--ink); }
+.parts-cover { --pserif: var(--font-serif, "Yu Gothic", "YuGothic", "游ゴシック体", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif); padding-top: 180px; color: var(--ink); }
 .parts-cover .big { font-family: var(--pserif); font-size: 57px; font-weight: 700; color: var(--ink); line-height: 1.25; max-width: 1040px; }
 .parts-cover .prule { width: 151px; height: 5px; background: var(--blue); margin: 38px 0 19px 0; }
 .parts-cover .sub { font-family: var(--pserif); font-size: 25px; font-weight: 700; color: var(--blue); margin-top: 14px; max-width: 1040px; }
@@ -3089,7 +3089,7 @@ body {
 /* 社外向けに書き出すときは body に class="external" を付けて印刷すると、社内用のページ（section.internal）が外れる（slide-rules §8） */
 body.external section.internal{display:none!important}
 </style></head><body>
-<main class="deck skin-warm">
+<main class="deck skin-purple">
 <section class="slide slide--no-title-rule">
   <div class="sinner">
     <div class="kicker">01  executive_summary</div>

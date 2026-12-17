@@ -11,24 +11,24 @@
     （テンプレートのタイトルに引っ張られない）。
     実デッキでは h1 を必ずストーリーラインから起こした主張文に差し替える（slide-rules §2.8）。
   納品前: check_deck.py で FAIL 0 → PDF化して全ページ目視。
-  配色・書体は <style> 冒頭の :root トークンで一括管理（Bレーンの既定 warm スキンと同一）。自ブランドにするときはトークンだけ差し替える。
+  配色・書体は <style> 冒頭の :root トークンで一括管理。自ブランドにするときはトークンだけ差し替える。
   ============================================================
 -->
 <style>
-/* ── デザイントークン（Bレーン pipeline/html-css/consulting-slide-system.css の既定 warm スキンと同一。A/B で既定の色・書体を揃える） ── */
+/* ── デザイントークン（濃色を基調、紫をアクセント、背景は白） ── */
 :root{
-  --page-bg:#f2efe9; --slide-bg:#ffffff;
-  --ink:#322014;        /* 本文 */
-  --navy:#322014;       /* 見出し・罫線・濃色パネル（変数名は Bレーン CSS と共通のため navy のまま） */
-  --accent:#5a3921;     /* 軸ラベル・番号・強調 */
-  --cyan:#c5a681;       /* 三角矢印・濃色パネル上の小見出し・淡い強調 */
-  --muted:#8a7b6b;      /* 出典・注記 */
-  --rule:#c5a681;       /* 行間罫 */
-  --hairline:#e2dcd2;   /* さらに薄い罫・非強調セル */
-  --soft:#efeee8;       /* 塗りカード・矢羽・ステップ */
+  --page-bg:#f4f0f5; --slide-bg:#ffffff;
+  --ink:#111111;        /* 本文 */
+  --navy:#111111;       /* 基調色・見出し・罫・濃色パネル（変数名は互換のため navy のまま） */
+  --accent:#812990;     /* 紫のアクセント・軸ラベル・番号・強調 */
+  --cyan:#d8b7de;       /* 三角矢印・濃色パネル上の小見出し・淡い強調 */
+  --muted:#7d6b80;      /* 出典・注記 */
+  --rule:#c99ad1;       /* 行間罫 */
+  --hairline:#e9dded;   /* さらに薄い罫・非強調セル */
+  --soft:#f6eff7;       /* 塗りカード・矢羽・ステップ */
   --rose:#a22727;       /* 意味を持つ赤（悪化・✕）だけに使う */
-  --font-sans:"Helvetica Neue",Arial,Helvetica,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
-  --font-serif:"Hiragino Mincho ProN","Yu Mincho","Songti SC",Georgia,"Times New Roman",serif;
+  --font-sans:"Yu Gothic","YuGothic","游ゴシック体","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+  --font-serif:"Yu Gothic","YuGothic","游ゴシック体","Hiragino Kaku Gothic ProN",Meiryo,sans-serif; /* 互換名。見出しも游ゴシック */
 }
 /* cool スキン（ネイビー。Bレーンの {"skin":"cool"} と同一）にするときは :root を次に差し替える:
    --page-bg:#f2f2f0; --slide-bg:#ffffff; --ink:#050505; --navy:#071b2c; --accent:#1e5f8c; --cyan:#79c8dc;
@@ -200,7 +200,7 @@ table.eq{table-layout:fixed}
 /* セパレーター（章扉＝アジェンダ再掲・現在地だけ強調）。think-cell のアジェンダ機能に相当。
    目次と同じ並び・同じ文言を使い、章が変わるたびに現在地だけを入れ替えて再掲する。 */
 .agd{display:flex;flex-direction:column;flex:1;min-height:0;justify-content:center}
-.agd .ai{display:grid;grid-template-columns:14mm 1fr 16mm;gap:5mm;align-items:baseline;padding:4.6mm 0;border-bottom:1px solid var(--hairline);color:#b3a798}
+.agd .ai{display:grid;grid-template-columns:14mm 1fr 16mm;gap:5mm;align-items:baseline;padding:4.6mm 0;border-bottom:1px solid var(--hairline);color:#b9a3bd}
 .agd .ai:last-child{border-bottom:0}
 .agd .an{font-family:var(--font-serif);font-weight:700;font-size:14pt}
 .agd .at{font-family:var(--font-serif);font-weight:700;font-size:15pt}
@@ -718,11 +718,11 @@ body.external section.internal{display:none!important}
     <div class="axh"><span>Text 1に占める割合</span><span class="u">％、YYYY年 / YYYY年</span></div>
     <svg viewBox="0 0 900 300" style="flex:1;min-height:0" preserveAspectRatio="xMidYMid meet">
       <circle cx="260" cy="150" r="120" fill="var(--navy)"/>
-      <text x="260" y="150" text-anchor="middle" dominant-baseline="central" font-family="Yu Mincho" font-size="52" font-weight="700" fill="var(--slide-bg)">65%</text>
+      <text x="260" y="150" text-anchor="middle" dominant-baseline="central" font-family="Yu Gothic" font-size="52" font-weight="700" fill="var(--slide-bg)">65%</text>
       <text x="260" y="192" text-anchor="middle" font-family="Yu Gothic" font-size="15" fill="var(--cyan)">Text 2が占める割合</text>
       <text x="260" y="20" text-anchor="middle" font-family="Yu Gothic" font-size="16" font-weight="700" fill="var(--navy)">現在（YYYY年）</text>
       <circle cx="640" cy="150" r="82" fill="var(--accent)"/>
-      <text x="640" y="150" text-anchor="middle" dominant-baseline="central" font-family="Yu Mincho" font-size="38" font-weight="700" fill="var(--slide-bg)">30%</text>
+      <text x="640" y="150" text-anchor="middle" dominant-baseline="central" font-family="Yu Gothic" font-size="38" font-weight="700" fill="var(--slide-bg)">30%</text>
       <text x="640" y="182" text-anchor="middle" font-family="Yu Gothic" font-size="13" fill="var(--soft)">Text 3が占める割合</text>
       <text x="640" y="20" text-anchor="middle" font-family="Yu Gothic" font-size="16" font-weight="700" fill="var(--navy)">N年後（YYYY年）</text>
     </svg>
@@ -740,9 +740,9 @@ body.external section.internal{display:none!important}
     <div class="legend"><span><i style="background:var(--accent)"></i>増える分</span><span><i style="background:var(--navy)"></i>減る分</span></div>
     <div class="axh"><span>指標名</span><span class="u">単位、YYYY〜YYYY年</span></div>
     <svg viewBox="0 0 900 300" style="flex:1;min-height:0" preserveAspectRatio="xMidYMid meet">
-      <text x="20" y="90" font-family="Yu Mincho" font-size="40" font-weight="700" fill="var(--accent)">＋200</text>
+      <text x="20" y="90" font-family="Yu Gothic" font-size="40" font-weight="700" fill="var(--accent)">＋200</text>
       <text x="20" y="112" font-family="Yu Gothic" font-size="14" fill="var(--ink)">増える分</text>
-      <text x="20" y="230" font-family="Yu Mincho" font-size="40" font-weight="700" fill="var(--navy)">−185</text>
+      <text x="20" y="230" font-family="Yu Gothic" font-size="40" font-weight="700" fill="var(--navy)">−185</text>
       <text x="20" y="252" font-family="Yu Gothic" font-size="14" fill="var(--ink)">減る分</text>
       <line x1="180" y1="150" x2="880" y2="150" stroke="var(--navy)" stroke-width="2"/>
       <g fill="var(--accent)">

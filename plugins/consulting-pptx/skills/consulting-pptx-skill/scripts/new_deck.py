@@ -300,7 +300,7 @@ def main():
   .fitwrap>.s, .fitwrap>.slide{{transform:none!important}}
 }}
 </style></head><body>
-<main class="deck skin-warm">
+<main class="deck skin-purple">
 {chr(10).join(body)}
 </main>
 <script>
